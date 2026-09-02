@@ -58,17 +58,18 @@ const evaluationSchema = z.object({
 const formSchema = z.object({
   formDate: z.string().min(1, { message: "التاريخ مطلوب" }),
   supervisorName: z.string().min(1, { message: "اسم القائم بالفحص مطلوب" }),
-  sampleType: z.enum(["daily", "new"], { required_error: "برجاء اختيار نوع العينة" }),
+  sampleType: z.enum(["daily", "new"], { message: "برجاء اختيار نوع العينة" }),
   category: z.enum(["general", "fasting", "cinnamon_donuts"]),
   evaluations: z.array(evaluationSchema),
 });
 
-type FormValues = z.infer<typeof formSchema>;
+type FormInput = z.input<typeof formSchema>;
+type FormValues = z.output<typeof formSchema>;
 
 export function SensoryEvaluationForm() {
   const { submitForm, isSubmitting } = useQualityForm("sensory_evaluation");
 
-  const form = useForm<FormValues>({
+  const form = useForm<FormInput, any, FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       formDate: new Date().toISOString().split("T")[0],

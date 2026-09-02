@@ -280,7 +280,7 @@ function SectionViolations() {
       COLUMNS,
       list,
       {
-        getImageUrl: (v) => urls[v.image_url],
+        getImageUrl: (v) => urls[v.image_url ?? ""],
         imageHeaderPosition: "first",
       },
     );

@@ -250,7 +250,7 @@ function ArchivePage() {
       "الأرشيف",
       COLUMNS,
       rows,
-      [{ header: "رابط الصورة", getValue: (v) => urls[v.image_url] || "" }],
+      [{ header: "رابط الصورة", getValue: (v) => urls[v.image_url ?? ""] || "" }],
     );
   };
 
@@ -261,7 +261,7 @@ function ArchivePage() {
       `عدد السجلات: ${rows.length}`,
       COLUMNS,
       rows,
-      { getImageUrl: (v) => urls[v.image_url] },
+      { getImageUrl: (v) => urls[v.image_url ?? ""] },
     );
   };
 
@@ -449,7 +449,7 @@ function ArchivePage() {
                       {COLUMNS.map((c) => (
                         <TableHead key={c.header} className="text-right whitespace-nowrap text-[13px]">
                           {c.sortKey ? (
-                            <button className="inline-flex items-center gap-1 hover:text-primary" onClick={() => toggleSort(c.sortKey as SortKey)}>
+                            <button className="inline-flex items-center gap-1 hover:text-primary" onClick={() => toggleSort(c.sortKey as Exclude<SortKey, null>)}>
                               {c.header}
                               {sortKey === c.sortKey ? (
                                 sortDir === "asc" ? <ArrowUp className="w-3 h-3" /> : <ArrowDown className="w-3 h-3" />

@@ -109,17 +109,19 @@ const formSchema = z.object({
     })
   ),
   evaluations: z.record(
+    z.string(),
     z.enum(["مطابق", "غير مطابق", ""])
   ).optional(),
   notes: z.string().optional(),
 });
 
-type FormValues = z.infer<typeof formSchema>;
+type FormInput = z.input<typeof formSchema>;
+type FormValues = z.output<typeof formSchema>;
 
 export function FinalReleaseForm() {
   const { submitForm, isSubmitting } = useQualityForm("final_release");
 
-  const defaultValues: FormValues = {
+  const defaultValues: FormInput = {
     formDate: format(new Date(), "yyyy-MM-dd"),
     supervisorName: "",
     storekeeperName: "",
@@ -135,7 +137,7 @@ export function FinalReleaseForm() {
     notes: "",
   };
 
-  const form = useForm<FormValues>({
+  const form = useForm<FormInput, any, FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues,
   });

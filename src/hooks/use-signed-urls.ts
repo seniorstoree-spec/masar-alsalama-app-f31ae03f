@@ -16,7 +16,7 @@ export function useSignedUrls(imagePaths: (string | null | undefined)[]) {
   useEffect(() => {
     const pathsToFetch = Array.from(
       new Set(
-        imagePaths.filter((p): p is string => Boolean(p) && !signedUrls[p]),
+        imagePaths.filter((p): p is string => typeof p === "string" && p !== "" && !signedUrls[p]),
       ),
     );
 

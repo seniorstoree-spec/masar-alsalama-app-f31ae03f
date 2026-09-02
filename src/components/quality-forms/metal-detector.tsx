@@ -34,7 +34,8 @@ const formSchema = z.object({
   qualityControlHeadSignature: z.string().optional(),
 });
 
-type FormValues = z.infer<typeof formSchema>;
+type FormInput = z.input<typeof formSchema>;
+type FormValues = z.output<typeof formSchema>;
 
 const defaultTimes = [
   "08:00 AM", "09:00 AM", "10:00 AM", "11:00 AM", "12:00 PM", "01:00 PM", 
@@ -46,7 +47,7 @@ const defaultTimes = [
 export function MetalDetectorForm() {
   const { submitForm, isSubmitting } = useQualityForm("metal_detector");
 
-  const form = useForm<FormValues>({
+  const form = useForm<FormInput, any, FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       date: new Date().toISOString().split('T')[0],
@@ -75,7 +76,10 @@ export function MetalDetectorForm() {
   });
 
   const onSubmit = async (data: FormValues) => {
-    await submitForm(data);
+    await submitForm(
+      { formDate: data.date, supervisorName: data.qualityManagerSignature ?? "" },
+      data.records
+    );
   };
 
   return (

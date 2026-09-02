@@ -64,17 +64,15 @@ const recordSchema = z.object({
   productName: z.string().min(1, { message: "مطلوب" }),
   time: z.string().min(1, { message: "مطلوب" }),
   machineCode: z.string().min(1, { message: "مطلوب" }),
-  coreTemperature: z.coerce.number({ invalid_type_error: "يجب أن يكون رقمًا" }),
-  isConforming: z.enum(["true", "false"], { required_error: "مطلوب" }),
+  coreTemperature: z.number({ message: "يجب أن يكون رقمًا" }),
+  isConforming: z.enum(["true", "false"], { message: "مطلوب" }),
   responsible: z.string().optional(),
   correctiveAction: z.string().optional(),
   verifier: z.string().optional(),
 });
 
 const formSchema = z.object({
-  formDate: z.date({
-    required_error: "تاريخ النموذج مطلوب",
-  }),
+  formDate: z.date({ message: "تاريخ النموذج مطلوب" }),
   supervisorName: z.string().min(2, { message: "اسم المشرف مطلوب" }),
   records: z.array(recordSchema).min(1, { message: "يجب إضافة سجل واحد على الأقل" }),
 });
@@ -94,7 +92,7 @@ export function BakingTemperatureForm() {
           productName: "",
           time: "",
           machineCode: "",
-          coreTemperature: undefined,
+          coreTemperature: undefined as any,
           isConforming: undefined,
           responsible: "",
           correctiveAction: "",
@@ -324,7 +322,14 @@ export function BakingTemperatureForm() {
                       <FormItem>
                         <FormLabel>حرارة المركز (ºم)</FormLabel>
                         <FormControl>
-                          <Input type="number" step="0.1" placeholder="الحرارة" {...field} />
+                          <Input
+                            type="number"
+                            step="0.1"
+                            placeholder="الحرارة"
+                            {...field}
+                            value={field.value ?? ""}
+                            onChange={(e) => field.onChange(e.target.valueAsNumber)}
+                          />
                         </FormControl>
                         <FormMessage />
                       </FormItem>

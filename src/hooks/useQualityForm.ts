@@ -13,8 +13,7 @@ export function useQualityForm(formType: QualityFormType) {
     setIsSubmitting(true);
     try {
       // 1. Create form metadata
-      const { data: formData, error: formError } = await supabase
-        .from("quality_forms")
+      const { data: formData, error: formError } = await (supabase.from as any)("quality_forms")
         .insert({
           form_type: formType,
           form_date: metadata.formDate,
@@ -31,8 +30,7 @@ export function useQualityForm(formType: QualityFormType) {
         record_data: record,
       }));
 
-      const { error: recordsError } = await supabase
-        .from("quality_form_records")
+      const { error: recordsError } = await (supabase.from as any)("quality_form_records")
         .insert(recordsToInsert);
 
       if (recordsError) throw recordsError;

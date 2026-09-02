@@ -103,7 +103,7 @@ function QualityFormsDashboard() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {formsList.map((form) => (
-          <Link key={form.id} to={`/quality-forms/${form.id}`} className="block transition-transform hover:-translate-y-1">
+          <Link key={form.id} to="/quality-forms/$formId" params={{ formId: form.id }} className="block transition-transform hover:-translate-y-1">
             <Card className="h-full hover:shadow-md transition-shadow">
               <CardHeader className="flex flex-row items-center gap-4">
                 <div className={`p-3 rounded-lg bg-gray-50 ${form.color}`}>
