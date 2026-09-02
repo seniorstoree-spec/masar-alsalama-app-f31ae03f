@@ -9,7 +9,7 @@ export const Route = createFileRoute("/_authenticated")({
   ssr: false,
   beforeLoad: async () => {
     const { data } = await supabase.auth.getUser();
-    if (!data.user) throw redirect({ to: "/auth" });
+    if (!data.user) throw redirect({ to: "/auth", search: { next: undefined } });
     return { user: data.user };
   },
   component: AuthedLayout,
@@ -43,7 +43,7 @@ function AuthedLayout() {
     localStorage.removeItem("app_role");
     await supabase.auth.signOut();
     toast.success("تم تسجيل الخروج");
-    navigate({ to: "/auth" });
+    navigate({ to: "/auth", search: { next: undefined } });
   };
 
   const roleLabel = role === "developer" ? "وضع المطوّر" : "وضع المستخدم";
