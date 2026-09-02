@@ -24,6 +24,7 @@ import { Route as AuthenticatedArchiveRouteImport } from './routes/_authenticate
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
 import { Route as AuthenticatedQualityFormsIndexRouteImport } from './routes/_authenticated/quality-forms/index'
 import { Route as AuthenticatedQualityFormsFormIdRouteImport } from './routes/_authenticated/quality-forms/$formId'
+import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.oauth.consent'
 
 const McpRoute = McpRouteImport.update({
   id: '/mcp',
@@ -105,6 +106,11 @@ const AuthenticatedQualityFormsFormIdRoute =
     path: '/quality-forms/$formId',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const DotlovableOauthConsentRoute = DotlovableOauthConsentRouteImport.update({
+  id: '/.lovable/oauth/consent',
+  path: '/.lovable/oauth/consent',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -119,6 +125,7 @@ export interface FileRoutesByFullPath {
   '/section-violations': typeof AuthenticatedSectionViolationsRoute
   '/violation-types': typeof AuthenticatedViolationTypesRoute
   '/violations': typeof AuthenticatedViolationsRoute
+  '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/quality-forms/$formId': typeof AuthenticatedQualityFormsFormIdRoute
   '/quality-forms/': typeof AuthenticatedQualityFormsIndexRoute
 }
@@ -135,6 +142,7 @@ export interface FileRoutesByTo {
   '/section-violations': typeof AuthenticatedSectionViolationsRoute
   '/violation-types': typeof AuthenticatedViolationTypesRoute
   '/violations': typeof AuthenticatedViolationsRoute
+  '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/quality-forms/$formId': typeof AuthenticatedQualityFormsFormIdRoute
   '/quality-forms': typeof AuthenticatedQualityFormsIndexRoute
 }
@@ -153,6 +161,7 @@ export interface FileRoutesById {
   '/_authenticated/section-violations': typeof AuthenticatedSectionViolationsRoute
   '/_authenticated/violation-types': typeof AuthenticatedViolationTypesRoute
   '/_authenticated/violations': typeof AuthenticatedViolationsRoute
+  '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/_authenticated/quality-forms/$formId': typeof AuthenticatedQualityFormsFormIdRoute
   '/_authenticated/quality-forms/': typeof AuthenticatedQualityFormsIndexRoute
 }
@@ -171,6 +180,7 @@ export interface FileRouteTypes {
     | '/section-violations'
     | '/violation-types'
     | '/violations'
+    | '/.lovable/oauth/consent'
     | '/quality-forms/$formId'
     | '/quality-forms/'
   fileRoutesByTo: FileRoutesByTo
@@ -187,6 +197,7 @@ export interface FileRouteTypes {
     | '/section-violations'
     | '/violation-types'
     | '/violations'
+    | '/.lovable/oauth/consent'
     | '/quality-forms/$formId'
     | '/quality-forms'
   id:
@@ -204,6 +215,7 @@ export interface FileRouteTypes {
     | '/_authenticated/section-violations'
     | '/_authenticated/violation-types'
     | '/_authenticated/violations'
+    | '/.lovable/oauth/consent'
     | '/_authenticated/quality-forms/$formId'
     | '/_authenticated/quality-forms/'
   fileRoutesById: FileRoutesById
@@ -214,6 +226,7 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   McpRoute: typeof McpRoute
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
+  DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -323,6 +336,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedQualityFormsFormIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/.lovable/oauth/consent': {
+      id: '/.lovable/oauth/consent'
+      path: '/.lovable/oauth/consent'
+      fullPath: '/.lovable/oauth/consent'
+      preLoaderRoute: typeof DotlovableOauthConsentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -362,6 +382,7 @@ const rootRouteChildren: RootRouteChildren = {
   McpRoute: McpRoute,
   Char91DotwellKnownChar93OauthProtectedResourceRoute:
     Char91DotwellKnownChar93OauthProtectedResourceRoute,
+  DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
