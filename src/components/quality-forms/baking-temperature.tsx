@@ -92,7 +92,7 @@ export function BakingTemperatureForm() {
           productName: "",
           time: "",
           machineCode: "",
-          coreTemperature: undefined,
+          coreTemperature: undefined as any,
           isConforming: undefined,
           responsible: "",
           correctiveAction: "",
