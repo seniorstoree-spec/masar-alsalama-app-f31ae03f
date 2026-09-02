@@ -9,27 +9,26 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
-import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as McpRouteImport } from './routes/mcp'
 import { Route as AuthRouteImport } from './routes/auth'
-import { Route as AuthenticatedArchiveRouteImport } from './routes/_authenticated/archive'
-import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
-import { Route as AuthenticatedEmployeesRouteImport } from './routes/_authenticated/employees'
-import { Route as AuthenticatedNewViolationRouteImport } from './routes/_authenticated/new-violation'
-import { Route as AuthenticatedReportsRouteImport } from './routes/_authenticated/reports'
-import { Route as AuthenticatedSectionViolationsRouteImport } from './routes/_authenticated/section-violations'
-import { Route as AuthenticatedViolationTypesRouteImport } from './routes/_authenticated/violation-types'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedViolationsRouteImport } from './routes/_authenticated/violations'
+import { Route as AuthenticatedViolationTypesRouteImport } from './routes/_authenticated/violation-types'
+import { Route as AuthenticatedSectionViolationsRouteImport } from './routes/_authenticated/section-violations'
+import { Route as AuthenticatedReportsRouteImport } from './routes/_authenticated/reports'
+import { Route as AuthenticatedNewViolationRouteImport } from './routes/_authenticated/new-violation'
+import { Route as AuthenticatedEmployeesRouteImport } from './routes/_authenticated/employees'
+import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AuthenticatedArchiveRouteImport } from './routes/_authenticated/archive'
+import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
 import { Route as AuthenticatedQualityFormsIndexRouteImport } from './routes/_authenticated/quality-forms/index'
 import { Route as AuthenticatedQualityFormsFormIdRouteImport } from './routes/_authenticated/quality-forms/$formId'
+import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.oauth.consent'
 
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
-  id: '/_authenticated',
+const McpRoute = McpRouteImport.update({
+  id: '/mcp',
+  path: '/mcp',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthRoute = AuthRouteImport.update({
@@ -37,19 +36,35 @@ const AuthRoute = AuthRouteImport.update({
   path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthenticatedArchiveRoute = AuthenticatedArchiveRouteImport.update({
-  id: '/archive',
-  path: '/archive',
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedViolationsRoute = AuthenticatedViolationsRouteImport.update({
+  id: '/violations',
+  path: '/violations',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
-  id: '/dashboard',
-  path: '/dashboard',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
-const AuthenticatedEmployeesRoute = AuthenticatedEmployeesRouteImport.update({
-  id: '/employees',
-  path: '/employees',
+const AuthenticatedViolationTypesRoute =
+  AuthenticatedViolationTypesRouteImport.update({
+    id: '/violation-types',
+    path: '/violation-types',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedSectionViolationsRoute =
+  AuthenticatedSectionViolationsRouteImport.update({
+    id: '/section-violations',
+    path: '/section-violations',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedReportsRoute = AuthenticatedReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedNewViolationRoute =
@@ -58,28 +73,27 @@ const AuthenticatedNewViolationRoute =
     path: '/new-violation',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
-const AuthenticatedReportsRoute = AuthenticatedReportsRouteImport.update({
-  id: '/reports',
-  path: '/reports',
+const AuthenticatedEmployeesRoute = AuthenticatedEmployeesRouteImport.update({
+  id: '/employees',
+  path: '/employees',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const AuthenticatedSectionViolationsRoute =
-  AuthenticatedSectionViolationsRouteImport.update({
-    id: '/section-violations',
-    path: '/section-violations',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedViolationTypesRoute =
-  AuthenticatedViolationTypesRouteImport.update({
-    id: '/violation-types',
-    path: '/violation-types',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedViolationsRoute = AuthenticatedViolationsRouteImport.update({
-  id: '/violations',
-  path: '/violations',
+const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedArchiveRoute = AuthenticatedArchiveRouteImport.update({
+  id: '/archive',
+  path: '/archive',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const Char91DotwellKnownChar93OauthProtectedResourceRoute =
+  Char91DotwellKnownChar93OauthProtectedResourceRouteImport.update({
+    id: '/.well-known/oauth-protected-resource',
+    path: '/.well-known/oauth-protected-resource',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const AuthenticatedQualityFormsIndexRoute =
   AuthenticatedQualityFormsIndexRouteImport.update({
     id: '/quality-forms/',
@@ -92,10 +106,17 @@ const AuthenticatedQualityFormsFormIdRoute =
     path: '/quality-forms/$formId',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const DotlovableOauthConsentRoute = DotlovableOauthConsentRouteImport.update({
+  id: '/.lovable/oauth/consent',
+  path: '/.lovable/oauth/consent',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/mcp': typeof McpRoute
+  '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/archive': typeof AuthenticatedArchiveRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/employees': typeof AuthenticatedEmployeesRoute
@@ -104,12 +125,15 @@ export interface FileRoutesByFullPath {
   '/section-violations': typeof AuthenticatedSectionViolationsRoute
   '/violation-types': typeof AuthenticatedViolationTypesRoute
   '/violations': typeof AuthenticatedViolationsRoute
+  '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/quality-forms/$formId': typeof AuthenticatedQualityFormsFormIdRoute
-  '/quality-forms': typeof AuthenticatedQualityFormsIndexRoute
+  '/quality-forms/': typeof AuthenticatedQualityFormsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/mcp': typeof McpRoute
+  '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/archive': typeof AuthenticatedArchiveRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/employees': typeof AuthenticatedEmployeesRoute
@@ -118,6 +142,7 @@ export interface FileRoutesByTo {
   '/section-violations': typeof AuthenticatedSectionViolationsRoute
   '/violation-types': typeof AuthenticatedViolationTypesRoute
   '/violations': typeof AuthenticatedViolationsRoute
+  '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/quality-forms/$formId': typeof AuthenticatedQualityFormsFormIdRoute
   '/quality-forms': typeof AuthenticatedQualityFormsIndexRoute
 }
@@ -126,6 +151,8 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
+  '/mcp': typeof McpRoute
+  '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/_authenticated/archive': typeof AuthenticatedArchiveRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/employees': typeof AuthenticatedEmployeesRoute
@@ -134,6 +161,7 @@ export interface FileRoutesById {
   '/_authenticated/section-violations': typeof AuthenticatedSectionViolationsRoute
   '/_authenticated/violation-types': typeof AuthenticatedViolationTypesRoute
   '/_authenticated/violations': typeof AuthenticatedViolationsRoute
+  '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/_authenticated/quality-forms/$formId': typeof AuthenticatedQualityFormsFormIdRoute
   '/_authenticated/quality-forms/': typeof AuthenticatedQualityFormsIndexRoute
 }
@@ -142,6 +170,8 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/auth'
+    | '/mcp'
+    | '/.well-known/oauth-protected-resource'
     | '/archive'
     | '/dashboard'
     | '/employees'
@@ -150,12 +180,15 @@ export interface FileRouteTypes {
     | '/section-violations'
     | '/violation-types'
     | '/violations'
+    | '/.lovable/oauth/consent'
     | '/quality-forms/$formId'
-    | '/quality-forms'
+    | '/quality-forms/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/auth'
+    | '/mcp'
+    | '/.well-known/oauth-protected-resource'
     | '/archive'
     | '/dashboard'
     | '/employees'
@@ -164,6 +197,7 @@ export interface FileRouteTypes {
     | '/section-violations'
     | '/violation-types'
     | '/violations'
+    | '/.lovable/oauth/consent'
     | '/quality-forms/$formId'
     | '/quality-forms'
   id:
@@ -171,6 +205,8 @@ export interface FileRouteTypes {
     | '/'
     | '/_authenticated'
     | '/auth'
+    | '/mcp'
+    | '/.well-known/oauth-protected-resource'
     | '/_authenticated/archive'
     | '/_authenticated/dashboard'
     | '/_authenticated/employees'
@@ -179,6 +215,7 @@ export interface FileRouteTypes {
     | '/_authenticated/section-violations'
     | '/_authenticated/violation-types'
     | '/_authenticated/violations'
+    | '/.lovable/oauth/consent'
     | '/_authenticated/quality-forms/$formId'
     | '/_authenticated/quality-forms/'
   fileRoutesById: FileRoutesById
@@ -187,22 +224,18 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
+  McpRoute: typeof McpRoute
+  Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
+  DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/_authenticated': {
-      id: '/_authenticated'
-      path: ''
-      fullPath: '/'
-      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+    '/mcp': {
+      id: '/mcp'
+      path: '/mcp'
+      fullPath: '/mcp'
+      preLoaderRoute: typeof McpRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth': {
@@ -212,46 +245,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_authenticated/archive': {
-      id: '/_authenticated/archive'
-      path: '/archive'
-      fullPath: '/archive'
-      preLoaderRoute: typeof AuthenticatedArchiveRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/_authenticated/dashboard': {
-      id: '/_authenticated/dashboard'
-      path: '/dashboard'
-      fullPath: '/dashboard'
-      preLoaderRoute: typeof AuthenticatedDashboardRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/_authenticated/employees': {
-      id: '/_authenticated/employees'
-      path: '/employees'
-      fullPath: '/employees'
-      preLoaderRoute: typeof AuthenticatedEmployeesRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/new-violation': {
-      id: '/_authenticated/new-violation'
-      path: '/new-violation'
-      fullPath: '/new-violation'
-      preLoaderRoute: typeof AuthenticatedNewViolationRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/reports': {
-      id: '/_authenticated/reports'
-      path: '/reports'
-      fullPath: '/reports'
-      preLoaderRoute: typeof AuthenticatedReportsRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/section-violations': {
-      id: '/_authenticated/section-violations'
-      path: '/section-violations'
-      fullPath: '/section-violations'
-      preLoaderRoute: typeof AuthenticatedSectionViolationsRouteImport
+    '/_authenticated/violations': {
+      id: '/_authenticated/violations'
+      path: '/violations'
+      fullPath: '/violations'
+      preLoaderRoute: typeof AuthenticatedViolationsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/violation-types': {
@@ -261,11 +273,60 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedViolationTypesRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/_authenticated/violations': {
-      id: '/_authenticated/violations'
-      path: '/violations'
-      fullPath: '/violations'
-      preLoaderRoute: typeof AuthenticatedViolationsRouteImport
+    '/_authenticated/section-violations': {
+      id: '/_authenticated/section-violations'
+      path: '/section-violations'
+      fullPath: '/section-violations'
+      preLoaderRoute: typeof AuthenticatedSectionViolationsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/reports': {
+      id: '/_authenticated/reports'
+      path: '/reports'
+      fullPath: '/reports'
+      preLoaderRoute: typeof AuthenticatedReportsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/new-violation': {
+      id: '/_authenticated/new-violation'
+      path: '/new-violation'
+      fullPath: '/new-violation'
+      preLoaderRoute: typeof AuthenticatedNewViolationRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/employees': {
+      id: '/_authenticated/employees'
+      path: '/employees'
+      fullPath: '/employees'
+      preLoaderRoute: typeof AuthenticatedEmployeesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/dashboard': {
+      id: '/_authenticated/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof AuthenticatedDashboardRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/archive': {
+      id: '/_authenticated/archive'
+      path: '/archive'
+      fullPath: '/archive'
+      preLoaderRoute: typeof AuthenticatedArchiveRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/.well-known/oauth-protected-resource': {
+      id: '/.well-known/oauth-protected-resource'
+      path: '/.well-known/oauth-protected-resource'
+      fullPath: '/.well-known/oauth-protected-resource'
+      preLoaderRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/quality-forms/': {
+      id: '/_authenticated/quality-forms/'
+      path: '/quality-forms'
+      fullPath: '/quality-forms/'
+      preLoaderRoute: typeof AuthenticatedQualityFormsIndexRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/quality-forms/$formId': {
@@ -275,12 +336,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedQualityFormsFormIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/_authenticated/quality-forms/': {
-      id: '/_authenticated/quality-forms/'
-      path: '/quality-forms'
-      fullPath: '/quality-forms'
-      preLoaderRoute: typeof AuthenticatedQualityFormsIndexRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
+    '/.lovable/oauth/consent': {
+      id: '/.lovable/oauth/consent'
+      path: '/.lovable/oauth/consent'
+      fullPath: '/.lovable/oauth/consent'
+      preLoaderRoute: typeof DotlovableOauthConsentRouteImport
+      parentRoute: typeof rootRouteImport
     }
   }
 }
@@ -318,6 +379,10 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
+  McpRoute: McpRoute,
+  Char91DotwellKnownChar93OauthProtectedResourceRoute:
+    Char91DotwellKnownChar93OauthProtectedResourceRoute,
+  DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

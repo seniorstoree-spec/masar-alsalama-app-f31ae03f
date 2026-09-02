@@ -10,6 +10,9 @@ import { ShieldCheck, Loader2, User, Wrench, ArrowRight } from "lucide-react";
 
 export const Route = createFileRoute("/auth")({
   ssr: false,
+  validateSearch: (s: Record<string, unknown>) => ({
+    next: typeof s.next === "string" && s.next.startsWith("/") && !s.next.startsWith("//") ? s.next : undefined,
+  }),
   component: AuthPage,
 });
 
@@ -42,6 +45,14 @@ type Mode = "choose" | "devPassword";
 
 function AuthPage() {
   const navigate = useNavigate();
+  const { next } = Route.useSearch();
+  const go = (fallback: string) => {
+    if (next) {
+      window.location.href = next;
+      return;
+    }
+    navigate({ to: fallback });
+  };
   const [mode, setMode] = useState<Mode>("choose");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(true);
@@ -50,11 +61,12 @@ function AuthPage() {
     const unlocked = typeof window !== "undefined" && localStorage.getItem("admin_unlocked") === "1";
     if (unlocked) {
       ensureDevSession()
-        .then(() => navigate({ to: "/dashboard" }))
+        .then(() => go("/dashboard"))
         .catch(() => setLoading(false));
     } else {
       setLoading(false);
     }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [navigate]);
 
   const enterAsUser = async () => {
@@ -63,7 +75,7 @@ function AuthPage() {
       await ensureDevSession();
       localStorage.setItem("admin_unlocked", "1");
       localStorage.setItem("app_role", "user");
-      navigate({ to: "/violations" });
+      go("/violations");
     } catch (err: any) {
       toast.error(err.message || "تعذّر الدخول");
       setLoading(false);
@@ -82,7 +94,7 @@ function AuthPage() {
       localStorage.setItem("admin_unlocked", "1");
       localStorage.setItem("app_role", "developer");
       toast.success("مرحباً بك في لوحة التحكم");
-      navigate({ to: "/dashboard" });
+      go("/dashboard");
     } catch (err: any) {
       toast.error(err.message || "تعذّر تسجيل الدخول");
       setLoading(false);
