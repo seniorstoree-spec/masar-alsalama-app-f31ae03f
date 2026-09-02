@@ -72,7 +72,8 @@ const formSchema = z.object({
   records: z.array(recordSchema).min(1, "يجب إضافة سجل واحد على الأقل"),
 });
 
-type FormValues = z.infer<typeof formSchema>;
+type FormInput = z.input<typeof formSchema>;
+type FormValues = z.output<typeof formSchema>;
 
 const productsList = [
   "كرواسون ساده ميجا", "كرواسون جبنه بيضاء ميجا", "كرواسون شيكوالتة ميجا", "باتيه جبنة بيضاء هالوبينو",
@@ -102,7 +103,7 @@ export function DailyQualityReportForm() {
   // Use "daily_quality_report" as expected by the prompt
   const { submitForm, isSubmitting } = useQualityForm("daily_quality_report" as any);
   
-  const form = useForm<FormValues>({
+  const form = useForm<FormInput, any, FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       formDate: new Date().toISOString().split('T')[0],
