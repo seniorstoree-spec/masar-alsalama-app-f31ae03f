@@ -63,12 +63,13 @@ const formSchema = z.object({
   evaluations: z.array(evaluationSchema),
 });
 
-type FormValues = z.infer<typeof formSchema>;
+type FormInput = z.input<typeof formSchema>;
+type FormValues = z.output<typeof formSchema>;
 
 export function SensoryEvaluationForm() {
   const { submitForm, isSubmitting } = useQualityForm("sensory_evaluation");
 
-  const form = useForm<FormValues>({
+  const form = useForm<FormInput, any, FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       formDate: new Date().toISOString().split("T")[0],
