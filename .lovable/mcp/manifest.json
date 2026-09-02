@@ -1,0 +1,220 @@
+{
+  "version": 1,
+  "sdk_version": "1.0.0",
+  "path": "/mcp",
+  "auth": {
+    "type": "oauth",
+    "issuer": "https://phgxiramgpfwikitqghn.supabase.co/auth/v1",
+    "accepted_audiences": [
+      "authenticated"
+    ]
+  },
+  "mcp": {
+    "server": {
+      "name": "food-safety-guardian",
+      "version": "0.1.0",
+      "title": "Food Safety Guardian"
+    },
+    "tools": [
+      {
+        "name": "search_employees",
+        "title": "Search employees",
+        "description": "Search employees by name, code, department or job title (Arabic data). Returns matching employee records.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Name, code, department or job title to search for."
+            },
+            "limit": {
+              "description": "Max rows to return (default 20).",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            }
+          },
+          "required": [
+            "query"
+          ]
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "list_violations",
+        "title": "List violations",
+        "description": "List recorded food-safety violations, optionally filtered by employee code, production section, severity, status or date range.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "employee_code": {
+              "description": "Filter by employee code.",
+              "type": "string"
+            },
+            "production_section": {
+              "description": "Filter by production section name.",
+              "type": "string"
+            },
+            "severity": {
+              "type": "string",
+              "enum": [
+                "منخفض",
+                "متوسط",
+                "عالي",
+                "حرج"
+              ]
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "مفتوحة",
+                "مغلقة",
+                "قيد المراجعة"
+              ]
+            },
+            "from_date": {
+              "description": "Start date (YYYY-MM-DD).",
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            },
+            "to_date": {
+              "description": "End date (YYYY-MM-DD).",
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            },
+            "limit": {
+              "description": "Max rows (default 25).",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          }
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "list_violation_types",
+        "title": "List violation types and sections",
+        "description": "List the configured violation types and production sections, useful before creating a violation.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {}
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "create_violation",
+        "title": "Record a violation",
+        "description": "Record a new food-safety violation. Provide an employee code to link an existing employee, or the manual employee fields when the worker is not in the database.",
+        "annotations": {
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "employee_code": {
+              "description": "Employee code; links the existing employee when found.",
+              "type": "string"
+            },
+            "employee_name": {
+              "description": "Employee name (required when no code matches).",
+              "type": "string"
+            },
+            "employee_department": {
+              "type": "string"
+            },
+            "employee_job_title": {
+              "type": "string"
+            },
+            "violation_type": {
+              "description": "Existing violation type name.",
+              "type": "string"
+            },
+            "production_section": {
+              "type": "string"
+            },
+            "severity": {
+              "type": "string",
+              "enum": [
+                "منخفض",
+                "متوسط",
+                "عالي",
+                "حرج"
+              ]
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "مفتوحة",
+                "مغلقة",
+                "قيد المراجعة"
+              ]
+            },
+            "inspector_name": {
+              "description": "Quality engineer name.",
+              "type": "string"
+            },
+            "notes": {
+              "type": "string"
+            },
+            "violation_date": {
+              "description": "Date (YYYY-MM-DD), defaults to today.",
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            }
+          }
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "violation_stats",
+        "title": "Violation statistics",
+        "description": "Summarize violations over a date range: total count, top violators, top departments/sections, and most frequent violation types.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "from_date": {
+              "description": "Start date (YYYY-MM-DD).",
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            },
+            "to_date": {
+              "description": "End date (YYYY-MM-DD).",
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            }
+          }
+        },
+        "outputSchema": null
+      }
+    ]
+  }
+}
