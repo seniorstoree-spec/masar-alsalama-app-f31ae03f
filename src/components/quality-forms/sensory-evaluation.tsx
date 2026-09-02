@@ -58,7 +58,7 @@ const evaluationSchema = z.object({
 const formSchema = z.object({
   formDate: z.string().min(1, { message: "التاريخ مطلوب" }),
   supervisorName: z.string().min(1, { message: "اسم القائم بالفحص مطلوب" }),
-  sampleType: z.enum(["daily", "new"], { required_error: "برجاء اختيار نوع العينة" }),
+  sampleType: z.enum(["daily", "new"], { message: "برجاء اختيار نوع العينة" }),
   category: z.enum(["general", "fasting", "cinnamon_donuts"]),
   evaluations: z.array(evaluationSchema),
 });
