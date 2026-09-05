@@ -22,8 +22,6 @@ import { Route as AuthenticatedEmployeesRouteImport } from './routes/_authentica
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedArchiveRouteImport } from './routes/_authenticated/archive'
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
-import { Route as AuthenticatedQualityFormsIndexRouteImport } from './routes/_authenticated/quality-forms/index'
-import { Route as AuthenticatedQualityFormsFormIdRouteImport } from './routes/_authenticated/quality-forms/$formId'
 import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.oauth.consent'
 
 const McpRoute = McpRouteImport.update({
@@ -94,18 +92,6 @@ const Char91DotwellKnownChar93OauthProtectedResourceRoute =
     path: '/.well-known/oauth-protected-resource',
     getParentRoute: () => rootRouteImport,
   } as any)
-const AuthenticatedQualityFormsIndexRoute =
-  AuthenticatedQualityFormsIndexRouteImport.update({
-    id: '/quality-forms/',
-    path: '/quality-forms/',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedQualityFormsFormIdRoute =
-  AuthenticatedQualityFormsFormIdRouteImport.update({
-    id: '/quality-forms/$formId',
-    path: '/quality-forms/$formId',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
 const DotlovableOauthConsentRoute = DotlovableOauthConsentRouteImport.update({
   id: '/.lovable/oauth/consent',
   path: '/.lovable/oauth/consent',
@@ -126,8 +112,6 @@ export interface FileRoutesByFullPath {
   '/violation-types': typeof AuthenticatedViolationTypesRoute
   '/violations': typeof AuthenticatedViolationsRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
-  '/quality-forms/$formId': typeof AuthenticatedQualityFormsFormIdRoute
-  '/quality-forms/': typeof AuthenticatedQualityFormsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -143,8 +127,6 @@ export interface FileRoutesByTo {
   '/violation-types': typeof AuthenticatedViolationTypesRoute
   '/violations': typeof AuthenticatedViolationsRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
-  '/quality-forms/$formId': typeof AuthenticatedQualityFormsFormIdRoute
-  '/quality-forms': typeof AuthenticatedQualityFormsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -162,8 +144,6 @@ export interface FileRoutesById {
   '/_authenticated/violation-types': typeof AuthenticatedViolationTypesRoute
   '/_authenticated/violations': typeof AuthenticatedViolationsRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
-  '/_authenticated/quality-forms/$formId': typeof AuthenticatedQualityFormsFormIdRoute
-  '/_authenticated/quality-forms/': typeof AuthenticatedQualityFormsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -181,8 +161,6 @@ export interface FileRouteTypes {
     | '/violation-types'
     | '/violations'
     | '/.lovable/oauth/consent'
-    | '/quality-forms/$formId'
-    | '/quality-forms/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -198,8 +176,6 @@ export interface FileRouteTypes {
     | '/violation-types'
     | '/violations'
     | '/.lovable/oauth/consent'
-    | '/quality-forms/$formId'
-    | '/quality-forms'
   id:
     | '__root__'
     | '/'
@@ -216,8 +192,6 @@ export interface FileRouteTypes {
     | '/_authenticated/violation-types'
     | '/_authenticated/violations'
     | '/.lovable/oauth/consent'
-    | '/_authenticated/quality-forms/$formId'
-    | '/_authenticated/quality-forms/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -322,20 +296,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_authenticated/quality-forms/': {
-      id: '/_authenticated/quality-forms/'
-      path: '/quality-forms'
-      fullPath: '/quality-forms/'
-      preLoaderRoute: typeof AuthenticatedQualityFormsIndexRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/quality-forms/$formId': {
-      id: '/_authenticated/quality-forms/$formId'
-      path: '/quality-forms/$formId'
-      fullPath: '/quality-forms/$formId'
-      preLoaderRoute: typeof AuthenticatedQualityFormsFormIdRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
     '/.lovable/oauth/consent': {
       id: '/.lovable/oauth/consent'
       path: '/.lovable/oauth/consent'
@@ -355,8 +315,6 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedSectionViolationsRoute: typeof AuthenticatedSectionViolationsRoute
   AuthenticatedViolationTypesRoute: typeof AuthenticatedViolationTypesRoute
   AuthenticatedViolationsRoute: typeof AuthenticatedViolationsRoute
-  AuthenticatedQualityFormsFormIdRoute: typeof AuthenticatedQualityFormsFormIdRoute
-  AuthenticatedQualityFormsIndexRoute: typeof AuthenticatedQualityFormsIndexRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
@@ -368,8 +326,6 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedSectionViolationsRoute: AuthenticatedSectionViolationsRoute,
   AuthenticatedViolationTypesRoute: AuthenticatedViolationTypesRoute,
   AuthenticatedViolationsRoute: AuthenticatedViolationsRoute,
-  AuthenticatedQualityFormsFormIdRoute: AuthenticatedQualityFormsFormIdRoute,
-  AuthenticatedQualityFormsIndexRoute: AuthenticatedQualityFormsIndexRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =
