@@ -55,6 +55,7 @@ const COLUMNS: ColumnDefinition[] = [
   { header: "القسم الإنتاجي", value: (v) => v.production_section || "" },
   { header: "نوع المخالفة", value: (v) => v.violation_types?.name || "" },
   { header: "الخطورة", sortKey: "severity", value: (v) => v.severity || "" },
+  { header: "التصنيف", value: (v) => classifyViolation(v) },
   { header: "مهندس الجودة", value: (v) => v.inspector_name || "" },
   { header: "ملاحظات", value: (v) => v.notes || "" },
 ];
@@ -62,48 +63,33 @@ const COLUMNS: ColumnDefinition[] = [
 const AR_MONTHS = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
 const fmt = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 
+/** دورة الشهر الميلادي: من يوم 1 حتى آخر يوم في الشهر */
+function monthCycle(year: number, monthIdx: number) {
+  const first = new Date(year, monthIdx, 1);
+  const last = new Date(year, monthIdx + 1, 0);
+  return {
+    id: `${fmt(first)}_${fmt(last)}`,
+    label: `${AR_MONTHS[monthIdx]} ${year}`,
+    from: fmt(first),
+    to: fmt(last),
+  };
+}
+
 function buildCycles(count = 24) {
   const now = new Date();
-  let y = now.getFullYear();
-  let m = now.getMonth();
-
   const out: { id: string; label: string; from: string; to: string; current: boolean }[] = [];
-
   for (let i = 0; i < count; i++) {
-    const curEndMonth = m;
-    const curEndYear = y;
-
-    let prevMonth = m - 1;
-    let prevYear = y;
-    if (prevMonth < 0) {
-      prevMonth = 11;
-      prevYear--;
-    }
-
-    const fromStr = `${prevYear}-${String(prevMonth + 1).padStart(2, "0")}-16`;
-    const toStr = `${curEndYear}-${String(curEndMonth + 1).padStart(2, "0")}-15`;
-
-    const label = `دورة 16 ${AR_MONTHS[prevMonth]} — 15 ${AR_MONTHS[curEndMonth]} ${curEndYear}`;
-    const today = fmt(now);
-    const isCur = today >= fromStr && today <= toStr;
-
-    out.push({
-      id: `${fromStr}_${toStr}`,
-      label,
-      from: fromStr,
-      to: toStr,
-      current: isCur,
-    });
-
-    m--;
-    if (m < 0) {
-      m = 11;
-      y--;
-    }
+    const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+    const c = monthCycle(d.getFullYear(), d.getMonth());
+    out.push({ ...c, current: i === 0 });
   }
-
   return out;
 }
+
+const CURRENT_CYCLE = (() => {
+  const n = new Date();
+  return monthCycle(n.getFullYear(), n.getMonth());
+})();
 
 function ReportsPage() {
   const [search, setSearch] = useState("");
