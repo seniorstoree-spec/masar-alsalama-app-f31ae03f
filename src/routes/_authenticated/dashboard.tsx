@@ -260,11 +260,9 @@ function Dashboard() {
         periodDays={periodDays}
         setPeriodDays={setPeriodDays}
         periodStart={periodStart}
-        periodRowCount={periodRows.length}
-        topPeriodType={periodTypeList[0]}
-        periodTypeList={periodTypeList}
-        topPeriodEmp={periodEmpList[0]}
-        periodEmpList={periodEmpList}
+        periodEnd={periodEnd}
+        rows={periodRows}
+        prevRows={prevPeriodRows}
       />
 
       <DashboardCharts
