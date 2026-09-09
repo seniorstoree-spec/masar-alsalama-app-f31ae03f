@@ -97,9 +97,10 @@ function ReportsPage() {
   const [prodSec, setProdSec] = useState("all");
   const [typeId, setTypeId] = useState("all");
   const [severity, setSeverity] = useState("all");
-  const [from, setFrom] = useState("");
-  const [to, setTo] = useState("");
-  const [cycleId, setCycleId] = useState<string>("all");
+  const [classQ, setClassQ] = useState("all");
+  const [from, setFrom] = useState(CURRENT_CYCLE.from);
+  const [to, setTo] = useState(CURRENT_CYCLE.to);
+  const [cycleId, setCycleId] = useState<string>(CURRENT_CYCLE.id);
 
   const [sortKey, setSortKey] = useState<SortKey>("date");
   const [sortDir, setSortDir] = useState<SortDir>("desc");
