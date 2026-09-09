@@ -223,22 +223,6 @@ function Dashboard() {
     [violations, prevStart, prevEnd],
   );
 
-  const rank = (list: any[], key: (v: any) => string) => {
-    const acc: Record<string, number> = {};
-    list.forEach((v) => {
-      const k = key(v);
-      if (!k) return;
-      acc[k] = (acc[k] || 0) + 1;
-    });
-    return Object.entries(acc).sort((a, b) => b[1] - a[1]) as [string, number][];
-  };
-
-  const periodTypeList = useMemo(() => rank(periodRows, (v) => v.violation_types?.name || ""), [periodRows]);
-  const periodEmpList = useMemo(
-    () => rank(periodRows, (v) => v.employees?.name || v.employee_name || ""),
-    [periodRows],
-  );
-
   const clearFilters = () => {
     setNameQ(""); setCodeQ(""); setDeptQ(""); setTypeQ(""); setProdSectionQ(""); setFrom(""); setTo("");
   };
