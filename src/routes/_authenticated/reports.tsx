@@ -55,6 +55,7 @@ const COLUMNS: ColumnDefinition[] = [
   { header: "القسم الإنتاجي", value: (v) => v.production_section || "" },
   { header: "نوع المخالفة", value: (v) => v.violation_types?.name || "" },
   { header: "الخطورة", sortKey: "severity", value: (v) => v.severity || "" },
+  { header: "التصنيف", value: (v) => classifyViolation(v) },
   { header: "مهندس الجودة", value: (v) => v.inspector_name || "" },
   { header: "ملاحظات", value: (v) => v.notes || "" },
 ];
@@ -62,48 +63,33 @@ const COLUMNS: ColumnDefinition[] = [
 const AR_MONTHS = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
 const fmt = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 
+/** دورة الشهر الميلادي: من يوم 1 حتى آخر يوم في الشهر */
+function monthCycle(year: number, monthIdx: number) {
+  const first = new Date(year, monthIdx, 1);
+  const last = new Date(year, monthIdx + 1, 0);
+  return {
+    id: `${fmt(first)}_${fmt(last)}`,
+    label: `${AR_MONTHS[monthIdx]} ${year}`,
+    from: fmt(first),
+    to: fmt(last),
+  };
+}
+
 function buildCycles(count = 24) {
   const now = new Date();
-  let y = now.getFullYear();
-  let m = now.getMonth();
-
   const out: { id: string; label: string; from: string; to: string; current: boolean }[] = [];
-
   for (let i = 0; i < count; i++) {
-    const curEndMonth = m;
-    const curEndYear = y;
-
-    let prevMonth = m - 1;
-    let prevYear = y;
-    if (prevMonth < 0) {
-      prevMonth = 11;
-      prevYear--;
-    }
-
-    const fromStr = `${prevYear}-${String(prevMonth + 1).padStart(2, "0")}-16`;
-    const toStr = `${curEndYear}-${String(curEndMonth + 1).padStart(2, "0")}-15`;
-
-    const label = `دورة 16 ${AR_MONTHS[prevMonth]} — 15 ${AR_MONTHS[curEndMonth]} ${curEndYear}`;
-    const today = fmt(now);
-    const isCur = today >= fromStr && today <= toStr;
-
-    out.push({
-      id: `${fromStr}_${toStr}`,
-      label,
-      from: fromStr,
-      to: toStr,
-      current: isCur,
-    });
-
-    m--;
-    if (m < 0) {
-      m = 11;
-      y--;
-    }
+    const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+    const c = monthCycle(d.getFullYear(), d.getMonth());
+    out.push({ ...c, current: i === 0 });
   }
-
   return out;
 }
+
+const CURRENT_CYCLE = (() => {
+  const n = new Date();
+  return monthCycle(n.getFullYear(), n.getMonth());
+})();
 
 function ReportsPage() {
   const [search, setSearch] = useState("");
@@ -111,9 +97,10 @@ function ReportsPage() {
   const [prodSec, setProdSec] = useState("all");
   const [typeId, setTypeId] = useState("all");
   const [severity, setSeverity] = useState("all");
-  const [from, setFrom] = useState("");
-  const [to, setTo] = useState("");
-  const [cycleId, setCycleId] = useState<string>("all");
+  const [classQ, setClassQ] = useState("all");
+  const [from, setFrom] = useState(CURRENT_CYCLE.from);
+  const [to, setTo] = useState(CURRENT_CYCLE.to);
+  const [cycleId, setCycleId] = useState<string>(CURRENT_CYCLE.id);
 
   const [sortKey, setSortKey] = useState<SortKey>("date");
   const [sortDir, setSortDir] = useState<SortDir>("desc");
@@ -179,7 +166,11 @@ function ReportsPage() {
 
       if (severity !== "all" && v.severity !== severity) return false;
 
+      if (classQ !== "all" && classifyViolation(v) !== classQ) return false;
+
       const dt = String(v.violation_date || "");
+      // الشهر الحالي فقط (من يوم 1 حتى آخر يوم) — ما قبله مؤرشف
+      if (dt < CURRENT_CYCLE.from || dt > CURRENT_CYCLE.to) return false;
       if (from && dt < from) return false;
       if (to && dt > to) return false;
 
@@ -203,7 +194,7 @@ function ReportsPage() {
     }
 
     return rows;
-  }, [violations, search, dept, prodSec, typeId, severity, from, to, sortKey, sortDir]);
+  }, [violations, search, dept, prodSec, typeId, severity, classQ, from, to, sortKey, sortDir]);
 
   const toggleSort = (k: Exclude<SortKey, null>) => {
     if (sortKey === k) {
@@ -225,9 +216,10 @@ function ReportsPage() {
     setProdSec("all");
     setTypeId("all");
     setSeverity("all");
-    setFrom("");
-    setTo("");
-    setCycleId("all");
+    setClassQ("all");
+    setFrom(CURRENT_CYCLE.from);
+    setTo(CURRENT_CYCLE.to);
+    setCycleId(CURRENT_CYCLE.id);
     setSortKey("date");
     setSortDir("desc");
   };
@@ -331,30 +323,42 @@ function ReportsPage() {
             </Select>
           </div>
 
-          <div className="space-y-1 col-span-2">
-            <Label className="text-xs">الشهر (دورة 16 إلى 15)</Label>
-            <Select value={cycleId || "all"} onValueChange={applyCycle}>
-              <SelectTrigger><SelectValue placeholder="اختر الشهر" /></SelectTrigger>
+          <div className="space-y-1">
+            <Label className="text-xs">التصنيف</Label>
+            <Select value={classQ} onValueChange={setClassQ}>
+              <SelectTrigger><SelectValue placeholder="الكل" /></SelectTrigger>
               <SelectContent>
-                <SelectItem value="all">كل الفترات</SelectItem>
-                {cycles.map((c) => (
-                  <SelectItem key={c.id} value={c.id}>{c.label}{c.current ? " — الحالي" : ""}</SelectItem>
-                ))}
+                <SelectItem value="all">كل التصنيفات</SelectItem>
+                <SelectItem value="سلامة الغذاء">سلامة الغذاء (Food Safety)</SelectItem>
+                <SelectItem value="الجودة">الجودة (Quality)</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+
+          <div className="space-y-1 col-span-2">
+            <Label className="text-xs">الشهر الحالي</Label>
+            <Select value={cycleId} onValueChange={applyCycle}>
+              <SelectTrigger><SelectValue placeholder="الشهر الحالي" /></SelectTrigger>
+              <SelectContent>
+                <SelectItem value={CURRENT_CYCLE.id}>{CURRENT_CYCLE.label} — الحالي</SelectItem>
               </SelectContent>
             </Select>
           </div>
 
           <div className="space-y-1">
             <Label className="text-xs">من تاريخ</Label>
-            <Input type="date" value={from} onChange={(e) => { setCycleId("all"); setFrom(e.target.value); }} />
+            <Input type="date" min={CURRENT_CYCLE.from} max={CURRENT_CYCLE.to} value={from} onChange={(e) => setFrom(e.target.value)} />
           </div>
 
           <div className="space-y-1">
             <Label className="text-xs">إلى تاريخ</Label>
-            <Input type="date" value={to} onChange={(e) => { setCycleId("all"); setTo(e.target.value); }} />
+            <Input type="date" min={CURRENT_CYCLE.from} max={CURRENT_CYCLE.to} value={to} onChange={(e) => setTo(e.target.value)} />
           </div>
 
-          <div className="col-span-2 md:col-span-4 lg:col-span-7 flex justify-end">
+          <div className="col-span-2 md:col-span-4 lg:col-span-7 flex flex-wrap items-center justify-between gap-2">
+            <span className="text-xs text-muted-foreground">
+              يعرض هذا التقرير مخالفات الشهر الحالي فقط ({CURRENT_CYCLE.from} إلى {CURRENT_CYCLE.to})، أما الأشهر السابقة فمحفوظة في قسم الأرشيف.
+            </span>
             <Button variant="ghost" size="sm" onClick={clearFilters}><X className="w-4 h-4 ml-1" /> مسح الفلاتر</Button>
           </div>
         </CardContent>
