@@ -202,15 +202,25 @@ function Dashboard() {
 
   const openDrill = (title: string, rows: any[]) => setDrill({ title, rows });
 
-  const periodStart = useMemo(() => {
+  const shiftDays = (n: number) => {
     const d = new Date();
-    d.setDate(d.getDate() - (Number(periodDays) - 1));
+    d.setDate(d.getDate() - n);
     return d.toISOString().slice(0, 10);
-  }, [periodDays]);
+  };
+
+  const periodEnd = useMemo(() => new Date().toISOString().slice(0, 10), []);
+  const periodStart = useMemo(() => shiftDays(Number(periodDays) - 1), [periodDays]);
+  const prevStart = useMemo(() => shiftDays(Number(periodDays) * 2 - 1), [periodDays]);
+  const prevEnd = useMemo(() => shiftDays(Number(periodDays)), [periodDays]);
 
   const periodRows = useMemo(
-    () => violations.filter((v: any) => (v.violation_date || "") >= periodStart),
-    [violations, periodStart],
+    () => violations.filter((v: any) => (v.violation_date || "") >= periodStart && (v.violation_date || "") <= periodEnd),
+    [violations, periodStart, periodEnd],
+  );
+
+  const prevPeriodRows = useMemo(
+    () => violations.filter((v: any) => (v.violation_date || "") >= prevStart && (v.violation_date || "") <= prevEnd),
+    [violations, prevStart, prevEnd],
   );
 
   const rank = (list: any[], key: (v: any) => string) => {
