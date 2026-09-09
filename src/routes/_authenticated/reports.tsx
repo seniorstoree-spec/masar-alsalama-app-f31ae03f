@@ -323,30 +323,42 @@ function ReportsPage() {
             </Select>
           </div>
 
-          <div className="space-y-1 col-span-2">
-            <Label className="text-xs">الشهر (دورة 16 إلى 15)</Label>
-            <Select value={cycleId || "all"} onValueChange={applyCycle}>
-              <SelectTrigger><SelectValue placeholder="اختر الشهر" /></SelectTrigger>
+          <div className="space-y-1">
+            <Label className="text-xs">التصنيف</Label>
+            <Select value={classQ} onValueChange={setClassQ}>
+              <SelectTrigger><SelectValue placeholder="الكل" /></SelectTrigger>
               <SelectContent>
-                <SelectItem value="all">كل الفترات</SelectItem>
-                {cycles.map((c) => (
-                  <SelectItem key={c.id} value={c.id}>{c.label}{c.current ? " — الحالي" : ""}</SelectItem>
-                ))}
+                <SelectItem value="all">كل التصنيفات</SelectItem>
+                <SelectItem value="سلامة الغذاء">سلامة الغذاء (Food Safety)</SelectItem>
+                <SelectItem value="الجودة">الجودة (Quality)</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+
+          <div className="space-y-1 col-span-2">
+            <Label className="text-xs">الشهر الحالي</Label>
+            <Select value={cycleId} onValueChange={applyCycle}>
+              <SelectTrigger><SelectValue placeholder="الشهر الحالي" /></SelectTrigger>
+              <SelectContent>
+                <SelectItem value={CURRENT_CYCLE.id}>{CURRENT_CYCLE.label} — الحالي</SelectItem>
               </SelectContent>
             </Select>
           </div>
 
           <div className="space-y-1">
             <Label className="text-xs">من تاريخ</Label>
-            <Input type="date" value={from} onChange={(e) => { setCycleId("all"); setFrom(e.target.value); }} />
+            <Input type="date" min={CURRENT_CYCLE.from} max={CURRENT_CYCLE.to} value={from} onChange={(e) => setFrom(e.target.value)} />
           </div>
 
           <div className="space-y-1">
             <Label className="text-xs">إلى تاريخ</Label>
-            <Input type="date" value={to} onChange={(e) => { setCycleId("all"); setTo(e.target.value); }} />
+            <Input type="date" min={CURRENT_CYCLE.from} max={CURRENT_CYCLE.to} value={to} onChange={(e) => setTo(e.target.value)} />
           </div>
 
-          <div className="col-span-2 md:col-span-4 lg:col-span-7 flex justify-end">
+          <div className="col-span-2 md:col-span-4 lg:col-span-7 flex flex-wrap items-center justify-between gap-2">
+            <span className="text-xs text-muted-foreground">
+              يعرض هذا التقرير مخالفات الشهر الحالي فقط ({CURRENT_CYCLE.from} إلى {CURRENT_CYCLE.to})، أما الأشهر السابقة فمحفوظة في قسم الأرشيف.
+            </span>
             <Button variant="ghost" size="sm" onClick={clearFilters}><X className="w-4 h-4 ml-1" /> مسح الفلاتر</Button>
           </div>
         </CardContent>
