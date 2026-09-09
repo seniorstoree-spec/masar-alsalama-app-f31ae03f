@@ -166,7 +166,11 @@ function ReportsPage() {
 
       if (severity !== "all" && v.severity !== severity) return false;
 
+      if (classQ !== "all" && classifyViolation(v) !== classQ) return false;
+
       const dt = String(v.violation_date || "");
+      // الشهر الحالي فقط (من يوم 1 حتى آخر يوم) — ما قبله مؤرشف
+      if (dt < CURRENT_CYCLE.from || dt > CURRENT_CYCLE.to) return false;
       if (from && dt < from) return false;
       if (to && dt > to) return false;
 
@@ -190,7 +194,7 @@ function ReportsPage() {
     }
 
     return rows;
-  }, [violations, search, dept, prodSec, typeId, severity, from, to, sortKey, sortDir]);
+  }, [violations, search, dept, prodSec, typeId, severity, classQ, from, to, sortKey, sortDir]);
 
   const toggleSort = (k: Exclude<SortKey, null>) => {
     if (sortKey === k) {
@@ -212,9 +216,10 @@ function ReportsPage() {
     setProdSec("all");
     setTypeId("all");
     setSeverity("all");
-    setFrom("");
-    setTo("");
-    setCycleId("all");
+    setClassQ("all");
+    setFrom(CURRENT_CYCLE.from);
+    setTo(CURRENT_CYCLE.to);
+    setCycleId(CURRENT_CYCLE.id);
     setSortKey("date");
     setSortDir("desc");
   };
